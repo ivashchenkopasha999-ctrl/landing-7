@@ -1,0 +1,332 @@
+/* features/modes/modes.css — ACTIONS in top-right of header + icon-only refresh with hover tooltip */
+
+/* panel header layout (title centered; actions absolute right-top) */
+.panel-header{
+    position: relative;
+    display: block;
+    padding: 6px 14px 0 14px;
+    z-index: 50;
+  }
+  
+  /* Title: centered */
+  .panel-title{
+    margin: 8px auto 0 auto;
+    text-align: center;
+    font-size: 1.4rem;
+    color: var(--neon-blue);
+    text-shadow: 0 0 10px var(--neon-blue);
+    font-weight: 700;
+  }
+  
+  /* container for action buttons (refresh + menu)
+     Positioned in the RIGHT TOP corner of the panel header */
+  .panel-actions{
+    position: absolute;
+    right: 12px;   /* distance from right edge of header */
+    top: 8px;      /* distance from top of header */
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    z-index: 60;
+  }
+  
+  /* refresh button (icon-only) - compact glass style */
+  .refresh-btn{
+    position: relative; /* for tooltip positioning */
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:36px;
+    height:36px;
+    padding:0;
+    border-radius:10px;
+    background:var(--glass-effect);
+    border:1px solid var(--glass-border);
+    color:var(--text-color);
+    cursor:pointer;
+    box-shadow:0 6px 14px rgba(0,0,0,0.45);
+    transition:transform .12s ease, box-shadow .12s ease, background .12s ease;
+    font-size:0.92rem;
+    overflow:visible;
+  }
+  
+  /* icon inside refresh button */
+  .refresh-btn ion-icon{
+    font-size:18px;
+    color:var(--text-color);
+    vertical-align:middle;
+  }
+  
+  /* tooltip pseudo-element; hidden by default, shown on hover/focus */
+  .refresh-btn::after{
+    content: attr(data-tooltip);
+    position: absolute;
+    right: 50%; /* shift tooltip above center of the button */
+    transform: translateX(50%) translateY(-6px);
+    top: -38px; /* position above the button */
+    white-space: nowrap;
+    background: rgba(0,0,0,0.85);
+    color: #fff;
+    padding:6px 8px;
+    border-radius:8px;
+    font-size:0.85rem;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.6);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 120ms ease, transform 120ms ease;
+    z-index: 75;
+  }
+  
+  /* small arrow under tooltip */
+  .refresh-btn::before{
+    content: "";
+    position: absolute;
+    top: -12px;
+    right: calc(50% - 6px);
+    transform: translateX(50%);
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-top: 6px solid rgba(0,0,0,0.85);
+    opacity: 0;
+    transition: opacity 120ms ease;
+    z-index: 76;
+  }
+  
+  /* show tooltip on hover and focus */
+  .refresh-btn:hover::after,
+  .refresh-btn:focus::after,
+  .refresh-btn:hover::before,
+  .refresh-btn:focus::before{
+    opacity: 1;
+    transform: translateX(50%) translateY(0);
+  }
+  
+  /* ensure visible focus outline for keyboard users */
+  .refresh-btn:focus{
+    outline: 2px solid rgba(167,123,255,0.25);
+    outline-offset: 2px;
+  }
+  
+  /* modes menu wrapper */
+  .modes-menu {
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  
+  /* three-dots toggle - styled like primary but compact */
+  .modes-toggle {
+    width:40px;
+    height:40px;
+    border-radius:10px;
+    background: linear-gradient(90deg, var(--neon-blue), var(--neon-pink));
+    color:#0b0b10;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    font-size:18px;
+    line-height:1;
+    border:none;
+    box-shadow:
+      0 6px 14px rgba(0,0,0,0.6),
+      0 0 16px rgba(167,123,255,0.12);
+    transition:transform 140ms ease, box-shadow 140ms ease, filter 140ms ease;
+    padding:0;
+  }
+  
+  /* dropdown panel (positioned relative to right edge of panel-actions) */
+  .modes-dropdown {
+    position:absolute;
+    top:48px;
+    right:0;          /* align dropdown to right edge of .panel-actions */
+    left: auto;
+    min-width:240px;
+    background: rgba(8,8,16,0.92);
+    border-radius:12px;
+    padding:10px;
+    box-shadow:0 14px 40px rgba(0,0,0,0.7);
+    border:1px solid rgba(255,255,255,0.04);
+    color:var(--text-color);
+    font-size:0.95rem;
+    transform-origin: top right;
+    animation:modesDropdownIn 160ms ease;
+    display:none;
+    z-index:70;
+  }
+  
+  /* subtle appear animation */
+  @keyframes modesDropdownIn {
+    from { opacity: 0; transform: translateY(-6px) scale(0.995); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  
+  /* rows inside dropdown */
+  .modes-row{
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    gap:10px;
+    padding:8px 6px;
+  }
+  
+  /* label column */
+  .modes-label{
+    display:flex;
+    flex-direction:column;
+    gap:4px;
+    color:var(--text-color);
+    min-width:110px;
+  }
+  .modes-label strong{ font-size:0.95rem; }
+  .modes-label small{ font-size:0.78rem; color:var(--secondary-text-color); }
+  
+  /* controls stack */
+  .modes-controls{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    margin-left:6px;
+    flex:1 1 auto;
+  }
+  
+  /* compact glass buttons inside dropdown */
+  .modes-small-btn{
+    padding:8px 12px;
+    border-radius:20px;
+    border:1px solid var(--glass-border);
+    background:var(--glass-effect);
+    color:var(--text-color);
+    cursor:pointer;
+    font-size:0.95rem;
+    box-shadow:0 6px 18px rgba(0,0,0,0.45);
+    transition:transform .12s ease, box-shadow .12s ease;
+  }
+  
+  /* primary small button */
+  .modes-small-btn.primary{
+    background: linear-gradient(90deg, var(--neon-blue), var(--neon-pink));
+    color:#0b0b10;
+    border:none;
+    box-shadow:0 8px 26px rgba(0,0,0,0.6);
+  }
+  
+  /* empty message block under tasks list */
+  .tasks-panel .empty-message{
+    margin-top:12px;
+    padding:14px;
+    border-radius:10px;
+    background:rgba(255,255,255,0.02);
+    border:1px solid rgba(255,255,255,0.04);
+    color:var(--text-color);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    font-size:0.95rem;
+  }
+  
+  /* responsiveness */
+  @media (max-width:768px){
+    .panel-header{ padding:6px 10px 0 10px; }
+    .panel-actions{ right:8px; top:6px; gap:6px; }
+    .modes-toggle{ width:40px; height:40px; font-size:18px; }
+    .modes-dropdown{ min-width:200px; top:44px; right:0; left:auto; }
+    .modes-small-btn{ padding:8px 10px; border-radius:14px; }
+    .refresh-btn{ padding:6px 8px; border-radius:10px; }
+  }
+
+
+  /* features/modes/modes.css — layout & visual polish for modes dropdown
+   This augments existing rules; keeps all original button classes intact.
+*/
+
+/* Grid wrapper for neat two-column alignment */
+.modes-grid {
+  display: grid;
+  grid-template-columns: 140px 1fr; /* label column + controls */
+  gap: 8px 12px;
+  align-items: center;
+  padding: 6px;
+}
+
+/* Each row uses full width; we provide a consistent row style */
+.modes-row {
+  display: contents; /* children placed into grid; label / controls go into columns */
+}
+
+/* Label column (left) */
+.modes-label {
+  grid-column: 1 / 2;
+  padding: 6px 8px;
+  color: var(--text-color);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.95rem;
+}
+.modes-label strong { font-size: 0.98rem; }
+.modes-label small { font-size: 0.78rem; color: var(--secondary-text-color); }
+
+/* Controls column (right) */
+.modes-controls {
+  grid-column: 2 / 3;
+  padding: 6px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+/* Radio group: horizontal stack with consistent spacing */
+.modes-radio-group {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.modes-radio-label {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  cursor: pointer;
+  color: var(--text-color);
+  font-size: 0.95rem;
+}
+.modes-radio-label input[type="radio"] {
+  width: 16px;
+  height: 16px;
+}
+
+/* Make undo full width within controls for prominence */
+.modes-undo-full {
+  width: 100%;
+  text-align: center;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* Status row spans both columns */
+.modes-status-row {
+  grid-column: 1 / -1;
+  padding: 8px 10px 0 10px;
+  font-size: 0.88rem;
+  color: var(--secondary-text-color);
+  opacity: 0.95;
+}
+
+/* Small polish: slightly darker background for controls area on hover for clarity */
+.modes-controls .modes-small-btn:hover,
+.modes-radio-label:hover {
+  transform: translateY(-1px);
+}
+
+/* Responsive: collapse to single column on small screens */
+@media (max-width: 520px) {
+  .modes-grid {
+    grid-template-columns: 1fr;
+  }
+  .modes-label { grid-column: 1 / -1; }
+  .modes-controls { grid-column: 1 / -1; }
+  .modes-status-row { padding-top: 6px; }
+}

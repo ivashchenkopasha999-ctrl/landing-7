@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wheel of Fortune</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="features/modes/modes.css" />
+    <!-- Ionicons for reload icon -->
+    <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+</head>
+<body>
+  <div class="container">
+    <div class="spinning-wheel-wrapper">
+      <div class="wheel-container">
+        <div class="wheel" id="wheel"></div>
+        <div class="wheel-center"></div>
+        <div class="indicator"></div>
+      </div>
+
+      <div class="slot-controls">
+        <button class="btn primary" id="spinBtn">КРУТИТИ</button>
+        <button class="btn" id="shuffleBtn">ПЕРЕМІШАТИ</button>
+      </div>
+    </div>
+
+    <div class="tasks-panel">
+      <div class="panel-header">
+        <div class="panel-actions">
+          <!-- refresh button and 3-dots menu will be injected here by modes-ui.js -->
+        </div>
+        <h2 class="panel-title">Завдання</h2>
+      </div>
+
+      <div class="tasks-content">
+        <ul class="task-list" id="taskList"></ul>
+
+        <div class="task-controls">
+          <input type="text" id="newTaskInput" placeholder="Додати нове завдання">
+          <div class="task-buttons">
+            <button class="btn" id="addTaskBtn">Додати</button>
+            <button class="btn" id="clearTasksBtn">
+                <ion-icon name="refresh-outline"></ion-icon>
+                Оновити
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script src="features/modes/modes-ui.js"></script>
+
+  <link rel="stylesheet" href="features/themes/themes.css">
+<script src="features/themes/themes-ui.js"></script>
+
+  <!-- Звук вращения колеса -->
+  <audio id="wheelSound" src="wheel-spin-sound.mp3" preload="auto"></audio>
+  
+  
+</body>
+</html>
